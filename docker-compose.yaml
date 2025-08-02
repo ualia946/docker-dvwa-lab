@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  web:
+    build: ./dvwa
+    container_name: dvwa-web
+    ports:
+      - "8888:80"
+    depends_on:
+      - db
+    environment:
+      - DB_SERVER=db
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+    restart: always
+    networks:
+      - dvwa_network
+  db:
+    image: mariadb:10.5
+    container_name: dvwa-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${DB_DATABASE}
+      - MYSQL_USER=${DB_USER}
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+    networks:
+      - dvwa_network
+
+volumes:
+  db_data:
+
+networks:
+  dvwa_network:
+    ipam:
+      config:
+        - subnet: "10.20.1.0/24"

@@ -1,0 +1,11 @@
+# Archivo de variables de entorno
+.env
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de IDEs
+.idea/
+.vscode/
+*.swp
